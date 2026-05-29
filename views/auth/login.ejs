@@ -1,0 +1,65 @@
+<%- include('../../partials/head.ejs') %>
+  </head>
+
+  <body class="bg-black min-h-screen flex flex-col items-center justify-center">
+    <div class="absolute top-0 left-0 w-full"><%- include('../../partials/nav.ejs') %></div>
+
+    <div class="w-full max-w-lg bg-gradient-to-br from-gray-900/80 via-gray-800/70 to-black/90 border border-gray-700/50 rounded-3xl shadow-2xl p-8 backdrop-blur-2xl">
+      <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-cyan-100 mb-2 text-center">
+        Welcome Back
+      </h1>
+      <p class="text-gray-400 text-center mb-8 text-sm">Sign in to your account to continue</p>
+
+    <form action="/login" method="POST" class="w-full space-y-5">
+
+        <!-- Display validation errors if any -->
+        <%- include('../../partials/error') %>
+
+      <!-- Email -->
+      <div class="relative">
+        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+          </svg>
+        </div>
+        <input
+         class="w-full bg-gray-700/40 px-4 py-3 pl-10 border border-gray-600/60 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all text-white placeholder-gray-400"
+         type="email"
+         name="email"
+         value="<%= oldInput.email ? oldInput.email : '' %>"
+         placeholder="Enter your Email" 
+         required/>
+      </div>
+
+      <!-- Password -->
+      <div class="relative">
+        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <input 
+         type="password"
+         name="password"
+         placeholder="Enter your password"
+         class="w-full bg-gray-700/40 px-4 py-3 pl-10 border border-gray-600/60 rounded-xl focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20 transition-all text-white placeholder-gray-400" 
+         required/>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit"
+       class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-3 px-4 rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-blue-500/50 mt-6"
+      >
+        Sign In
+      </button>
+
+      <!-- Signup Link -->
+      <div class="text-center pt-2">
+        <p class="text-gray-400 text-sm">Don't have an account? <a href="/signup" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors">Sign up here</a></p>
+      </div>
+    </form>
+   </div>
+  </body>
+
+  </html>

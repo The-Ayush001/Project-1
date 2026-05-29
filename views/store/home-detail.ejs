@@ -1,0 +1,53 @@
+<%- include('../../partials/head') %>
+  </head>
+
+  <body class="bg-black">
+    <%- include('../../partials/nav') %>
+      <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-3xl">
+        <h2 class="text-3xl text-red-500 font-bold text-center mb-6">
+          Details of <%= home.homeName %>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-lg overflow-hidden">
+            <img src="<%= getPhotoPath(home.Photo || home.photo) %>" alt="<%= home.homeName %>" class="w-xl h-90 object-cover rounded-lg">
+          </div>
+
+          <div class="space-y-1">
+            <div class="border-b pb-4">
+              <h3 class="text-2xl font-semibold mb-2">description</h3>
+              <p class="text-gray-600">
+                <%= home.description %>
+              </p>
+            </div>
+
+            <div class="border-b pb-4">
+              <h3 class="text-2xl font-semibold mb-2">Location</h3>
+              <p class="text-gray-600">
+                <%= home.Location %>
+              </p>
+            </div>
+
+            <div class="border-b pb-4">
+              <h3 class="text-2xl font-semibold mb-2">Price</h3>
+              <p class="text-green-600 text-xl font-bold">$<%= home.Price %> / night</p>
+            </div>
+
+            <div class="border-b pb-4">
+              <h3 class="text-2xl font-semibold mb-2">Rating</h3>
+              <div class="flex items-center">
+                <span class="text-yellow-400 text-xl">★</span>
+                <span class="ml-2 text-lg">
+                  <%= home.Rating %> / 5
+                </span>
+              </div>
+            </div>
+            <div>
+              <%- include('../../partials/favourite') %>
+            </div>
+          </div>
+        </div>
+      </main>
+  </body>
+
+  </html>
