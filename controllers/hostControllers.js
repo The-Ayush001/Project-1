@@ -29,6 +29,7 @@ exports.postAddHome = (req, res, next) => {
 
   const Photo = req.file.path.replace(/\\/g, '/'); // normalize Windows path separators
 
+  
   const home = new Home({ 
     homeName, 
     Price, 
