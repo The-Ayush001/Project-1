@@ -7,7 +7,7 @@ const MongoDbStore = require('connect-mongodb-session')(session);
 const multer = require('multer');
 const upload = multer({ dest: 'public/uploads/' });
 //const DB_Path = "mongodb://ayush007arm_db_user:ayush007arm_db@ac-sjb6tyf-shard-00-00.9tyz2aq.mongodb.net:27017,ac-sjb6tyf-shard-00-01.9tyz2aq.mongodb.net:27017,ac-sjb6tyf-shard-00-02.9tyz2aq.mongodb.net:27017/airbnb?ssl=true&replicaSet=atlas-108l4s-shard-0&authSource=admin&appName=KGCluster";
-const DB_Path = process.env.MONGODB_URI;
+const DB_Path = "mongodb://ayush007arm_db_user:ayush007arm_db@ac-sjb6tyf-shard-00-00.9tyz2aq.mongodb.net:27017,ac-sjb6tyf-shard-00-01.9tyz2aq.mongodb.net:27017,ac-sjb6tyf-shard-00-02.9tyz2aq.mongodb.net:27017/airbnb?ssl=true&replicaSet=atlas-108l4s-shard-0&authSource=admin&appName=KGCluster";
 //Local MOdule
  //mongodb data base util path
 const mongoose = require('mongoose');
